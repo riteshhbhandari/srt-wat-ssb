@@ -2,6 +2,7 @@ services:
   - type: web
     name: srt-wat-backend
     runtime: python
+    rootDir: .
     buildCommand: pip install -r backend/requirements.txt
     startCommand: python3 -m backend.server
     healthCheckPath: /api/health
