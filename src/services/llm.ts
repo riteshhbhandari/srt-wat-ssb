@@ -18,7 +18,7 @@ export interface Analysis {
 }
 
 /**
- * The analysis logic now lives in the Python backend (server.py -> /api/analyze-srt,
+ * The analysis logic now lives in the Python backend (backend/server.py -> /api/analyze-srt,
  * ported from the old llm.ts heuristic). The frontend just posts the answers and
  * situations and renders whatever the backend returns.
  */

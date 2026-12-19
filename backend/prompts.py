@@ -1,17 +1,29 @@
-"""Centralized LLM prompt constants and builders for the SSB practice backend.
-
-These strings were previously inlined in server.py; they are kept here so the
-prompt text can be reviewed/tuned without touching the server logic.
-"""
+"""Centralized Gemini prompts for the SSB practice backend."""
 import json
 
 
-# --- generate-srt -----------------------------------------------------------
-PROMPT = (
+# --- SRT generation ----------------------------------------------------------
+SRT_GENERATION_PROMPT = (
     'Generate exactly 60 distinct Situation Reaction Test practice situations for Indian SSB '
     'preparation. Return JSON only: {"questions":[{"id":1,"situation":"..."}]}. Situations must be '
     'realistic, concise, non-military, and varied across family, travel, workplace, conflict, ethics, '
     'emergencies, teamwork, resource constraints, and responsibility. Do not include answers.'
+)
+# Backwards-compatible name for any code that imported the original constant.
+PROMPT = SRT_GENERATION_PROMPT
+
+
+# --- WAT word generation -----------------------------------------------------
+WAT_WORDS_PROMPT = (
+    "You are a psychology officer for the Indian Services Selection Board (SSB). "
+    "Generate exactly 60 relevant words/phrases that officer candidates might encounter "
+    "or need to demonstrate in SSB Situation Reaction Tests and other psychological assessments. "
+    "Words should relate to officer-like qualities: leadership, initiative, decision-making, "
+    "teamwork, emotional intelligence, practical skills, integrity, responsibility, communication, "
+    "courage, adaptability, problem-solving, and other officer-like traits. "
+    "Avoid military jargon; use clear, professional English. "
+    'Return STRICT JSON only (no markdown, no commentary) in EXACTLY this shape: '
+    '{"words": ["word1", "word2", ...]}'
 )
 
 
@@ -33,7 +45,7 @@ ANALYSIS_IMPROVEMENTS = [
     "Avoid assuming ideal conditions; include a practical contingency.",
 ]
 
-# Strict JSON schema the model must return (kept in sync with server.AnalysisItem).
+# Strict JSON schema returned by the analysis endpoint.
 ANALYSIS_SCHEMA = (
     '{\n'
     '  "summary": "2-4 sentence overall assessment (decision-making and action-taking pattern)",\n'

@@ -6,23 +6,27 @@
 #   sudo systemctl enable ssb-backend
 #   sudo systemctl start ssb-backend
 #
-# The GEMINI_API_KEY is injected via the Environment directive so it never
-# touches the filesystem on the server. Adjust WorkingDirectory/ExecStart
-# paths as needed.
+# Store secrets in /etc/ssb-practice/backend.env with root ownership and 0600
+# permissions. Adjust paths as needed for your server.
 
 [Unit]
-Description=SSB Practice Backend (server.py)
+Description=SSB Practice Backend (backend/server.py)
 After=network.target
 
 [Service]
 Type=simple
 User=www-data
 WorkingDirectory=/var/www/ssb-practice
-ExecStart=/usr/bin/python3 server.py
+ExecStart=/usr/bin/python3 -m backend.server
 Restart=always
 RestartSec=5
-Environment=GEMINI_API_KEY=YOUR_ACTUAL_KEY_HERE
-Environment=PORT=8787
+EnvironmentFile=/etc/ssb-practice/backend.env
+Environment=PYTHONUNBUFFERED=1
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
 
 [Install]
 WantedBy=multi-user.target

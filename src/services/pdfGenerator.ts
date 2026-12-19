@@ -1,7 +1,7 @@
 import { testWords } from '../data/words';
 
 /**
- * The PDF layout/building logic now lives in the Python backend (server.py,
+ * The PDF layout/building logic now lives in the Python backend (backend/server.py,
  * /api/word-pdf, ported from the old pdfGenerator.ts). This client only asks
  * the backend to build it and downloads the resulting blob.
  */
@@ -25,7 +25,7 @@ export async function downloadWordList(words: string[] = testWords) {
 
 /**
  * Ask the backend to build a combined Q+A + AI-feedback PDF report and
- * download it. Mirrors server.py -> /api/report-pdf.
+ * download it. Mirrors backend/server.py -> /api/report-pdf.
  */
 import type { SRTQuestion } from '../data/srtQuestions';
 import type { Analysis } from './llm';

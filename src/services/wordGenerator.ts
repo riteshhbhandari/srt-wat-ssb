@@ -1,5 +1,5 @@
 /**
- * Ask the backend (server.py -> /api/generate-words) to generate a fresh,
+ * Ask the backend (backend/server.py -> /api/generate-words) to generate a fresh,
  * varied set of 60 WAT words via Gemini. Throws if the request fails or the
  * response is malformed; the caller (Intro.begin) surfaces the error and keeps
  * the user on the intro screen. The static testWords list in main.tsx serves as

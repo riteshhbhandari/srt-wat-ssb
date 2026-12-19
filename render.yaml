@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: srt-wat-backend
+    runtime: python
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: python3 -m backend.server
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        sync: false
+      - key: GEMINI_TIMEOUT_SECONDS
+        value: "120"
+      - key: TRUST_PROXY_HEADERS
+        value: "1"
