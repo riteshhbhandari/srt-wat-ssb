@@ -109,6 +109,10 @@ versions.
 10. Configure log collection, uptime monitoring, and Gemini quota/billing
     alerts before opening the site publicly.
 
+For Render specifically, set the service Root Directory to the repository root
+(`.`). Do not use `uvicorn backend.server:app`: this backend is not an ASGI
+application and has no `app` object. Use `python3 -m backend.server` instead.
+
 ## Vercel + Render release workflow
 
 The repository already proxies `/api/*` through [`vercel.json`](./vercel.json)
